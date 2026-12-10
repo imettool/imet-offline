@@ -1,6 +1,6 @@
 imet
 
-version: 3.0.7
+version: 3.1.0
 
 Copyright (C) 2025 European Union
 
@@ -8,26 +8,32 @@ See the LICENCE file for licensing information
 
 This product uses software developed by third parties which is provided under their respective licences:
 
-__imettool/imet-core 3.10.0__
+__akp/modular-forms 4.5.1__
+  * https://code.europa.eu/akp/modular-forms
+  * License: EUPL-1.2
+  * Copyright: 
+    * Copyright (C) 2026 European Union 
+
+__imettool/imet-core 3.12.0__
   * https://github.com/imettool/imet-core
   * License: EUPL-1.2
   * Copyright: 
     * Copyright (C) 2025 European Union 
 
-__laravel/framework v13.25.0__
+__laravel/framework v13.46.0__
   * https://laravel.com
   * License: MIT
   * Copyright: 
     * Copyright (c) Taylor Otwell 
 
-__laravel/ui v4.6.3__
+__laravel/ui v4.6.4__
   * https://github.com/laravel/ui
   * License: MIT
   * Copyright: 
     * Copyright (c) Taylor Otwell 
 
-__nativephp/desktop 2.2.1__
-  * https://github.com/nativephp/laravel
+__nativephp/desktop 2.4.0__
+  * https://github.com/NativePHP/desktop
   * License: MIT
   * Copyright: 
     * Copyright (c) NativePHP <simon@nativephp.com> 
@@ -38,13 +44,13 @@ __opcodesio/log-viewer v3.24.2__
   * Copyright: 
     * Copyright (c) arukompas <arukomp@gmail.com> 
 
-__spatie/laravel-csp 3.27.0__
+__spatie/laravel-csp 3.32.0__
   * https://github.com/spatie/laravel-csp
   * License: MIT
   * Copyright: 
     * Copyright (c) Spatie bvba <info@spatie.be> 
 
-__spatie/laravel-ignition 2.12.0__
+__spatie/laravel-ignition 2.13.0__
   * https://flareapp.io/ignition
   * License: MIT
   * Copyright: 
