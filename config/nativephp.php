@@ -100,6 +100,14 @@ return [
         'node_modules',
         '*/tests',
         'tests',
+        '_ide_helper.php',
+        '.phpstorm.meta.php',
+
+        // Dev-only sample data: production users upload the WDPA dataset themselves
+        'database/WDPA_*.csv',
+
+        // VCS metadata of packages installed from source
+        'vendor/*/*/.git',
     ],
 
     /**
