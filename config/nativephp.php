@@ -98,8 +98,6 @@ return [
         'temp',
         'content',
         'node_modules',
-        '*/tests',
-        'tests',
         '_ide_helper.php',
         '.phpstorm.meta.php',
 
@@ -117,18 +115,56 @@ return [
         // Vendor files never read at runtime. The installer pays per file (antivirus
         // scan + copy), so every file shipped slows down install and updates.
         // Note: fnmatch's "*" also matches "/", so these apply at any depth.
+        // Do not add "*.stub": Laravel reads some at runtime (e.g. routes.stub in route:cache).
         'vendor/*.md',
-        'vendor/*.stub',
         'vendor/*/docs',
         'vendor/*/doc',
+        // Test folders
+        // Keep Laravel's "Testing" folders: its service providers reference them.
+        '*/tests',
+        'tests',
         'vendor/*/Tests',
-        // Vue/JS sources: only needed by Vite at build time (compiled into public/build)
+        'vendor/*/Test',
+        // Dotfiles and dot-folders (.github, .gitignore, .dockerignore, .env.default, ...)
+        'vendor/*/.*',
+        // Docker
+        'vendor/*/docker',
+        'vendor/*/docker-compose*',
+        // PHP test and code quality tools
+        'vendor/*/phpunit.xml*',
+        'vendor/*/testbench.yaml',
+        'vendor/*.neon',
+        'vendor/*.neon.dist',
+        'vendor/*/pint.json',
+        'vendor/*/rector.php',
+        'vendor/*/phpmd.yml',
+        // JS tooling (vite, vitest, tailwind, postcss, eslint, ...)
+        'vendor/*/package.json',
+        'vendor/*/package-lock.json',
+        'vendor/*/jsconfig.json',
+        'vendor/*/webpack.mix.js',
+        'vendor/*.config.[jt]s',
+        'vendor/*.config.[cm][jt]s',
+        // JS/CSS sources: only needed at build time (the compiled files are in public/build
+        // and in log-viewer's own public folder)
+        'vendor/akp/modular-forms/src/resources/assets',
         'vendor/imettool/imet-core/src/resources/assets',
+        'vendor/opcodesio/log-viewer/resources/css',
+        'vendor/opcodesio/log-viewer/resources/js',
         // Carbon locales: keep only en, es, fr, pt (the app's languages)
         'vendor/nesbot/carbon/src/Carbon/Lang/[!efp]*',
         'vendor/nesbot/carbon/src/Carbon/Lang/e[!ns]*',
         'vendor/nesbot/carbon/src/Carbon/Lang/f[!r]*',
         'vendor/nesbot/carbon/src/Carbon/Lang/p[!t]*',
+    ],
+
+    /**
+     * Files to keep in the bundle even if matched by the exclusions above.
+     */
+    'cleanup_include_files' => [
+        // License texts of the bundled packages
+        'vendor/*/*/LICENSE.md',
+        'vendor/*/*/NOTICE.md',
     ],
 
     /**
