@@ -30,8 +30,8 @@ class Publish extends Command
     public function handle(): int
     {
         // Clean the development environment before publishing
-        if ($this->option('clean')) {
-            $this->call(ResetDevEnv::class);
+        if ($this->option('clean') && $this->call(ResetDevEnv::class) !== self::SUCCESS) {
+            return self::FAILURE;
         }
 
         // Publish a new release to GitHub using NativePHP
