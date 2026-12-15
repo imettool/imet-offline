@@ -88,18 +88,18 @@ class ResetDevEnv extends Command
         $this->clearFolder(base_path('public/build'));
         $this->clearFolder(base_path('public/basket'));
         if ($do_refresh) {
-            $this->line('Running npm install');
-            Process::run('npm install');
-            $this->line('Running npm run build');
-            Process::run('npm run build');
+            if (! $this->runProcess('npm install') || ! $this->runProcess('npm run build')) {
+                return self::FAILURE;
+            }
         }
 
         // Clear the vendor directory
         intro('Resetting vendor/');
         $this->clearFolder(base_path('vendor/'));
         if ($do_refresh) {
-            $this->line('Running composer install');
-            Process::run('composer install --no-interaction --optimize-autoloader');
+            if (! $this->runProcess('composer install --no-interaction --optimize-autoloader')) {
+                return self::FAILURE;
+            }
         }
 
         // Delete the database and create a new one
@@ -121,6 +121,25 @@ class ResetDevEnv extends Command
         info('Development environment reset successfully!');
 
         return 0;
+    }
+
+    /**
+     * Run a shell command without time limit, reporting the output if it fails
+     */
+    private function runProcess(string $command): bool
+    {
+        $this->line('Running '.$command);
+        $result = Process::forever()->run($command);
+
+        // Do not throw: vendor/ may be missing at this point, so exception classes could not be autoloaded
+        if ($result->failed()) {
+            $this->error('Command failed: '.$command);
+            $this->line($result->output().$result->errorOutput());
+
+            return false;
+        }
+
+        return true;
     }
 
     /**
@@ -154,10 +173,14 @@ class ResetDevEnv extends Command
             foreach ($files as $item) {
 
                 $fullPath = $path.'/'.$item;
-                $relativePath = Str::replace(base_path().'/', '', $fullPath);
+                $relativePath = Str::after(Str::replace('\\', '/', $fullPath), Str::replace('\\', '/', base_path()).'/');
 
-                if (is_dir($fullPath)) {
-                    $this->clearFolder($fullPath, $except, false);
+                if (is_dir($fullPath) && ! is_link($fullPath)) {
+                    // rmdir() removes Windows junctions (which is_link() does not detect) without touching their
+                    // target, and fails on non-empty directories: only those must be cleared recursively
+                    if (! @rmdir($fullPath)) {
+                        $this->clearFolder($fullPath, $except, false);
+                    }
                 } else {
                     if (! in_array($relativePath, $except, true)) {
                         $this->filesystem->remove($fullPath);
