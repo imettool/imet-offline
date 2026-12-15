@@ -175,14 +175,19 @@ class ResetDevEnv extends Command
                 $fullPath = $path.'/'.$item;
                 $relativePath = Str::after(Str::replace('\\', '/', $fullPath), Str::replace('\\', '/', base_path()).'/');
 
-                if (is_dir($fullPath) && ! is_link($fullPath)) {
-                    // rmdir() removes Windows junctions (which is_link() does not detect) without touching their
-                    // target, and fails on non-empty directories: only those must be cleared recursively
+                if (! is_file($fullPath) && ! is_link($fullPath)) {
+                    // rmdir() removes Windows junctions without touching their target, and fails on non-empty
+                    // directories: only those must be cleared recursively. Junctions are not detected by is_link()
+                    // and, when their target is missing, not even by is_dir()
                     if (! @rmdir($fullPath)) {
                         $this->clearFolder($fullPath, $except, false);
                     }
                 } else {
                     if (! in_array($relativePath, $except, true)) {
+                        // Windows refuses to delete read-only files (e.g. git pack files in packages installed from source)
+                        if (! is_link($fullPath) && ! is_writable($fullPath)) {
+                            @chmod($fullPath, 0666);
+                        }
                         $this->filesystem->remove($fullPath);
                     }
                 }
