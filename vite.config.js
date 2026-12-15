@@ -21,6 +21,20 @@ import path from "node:path";
 
 process.env.NODE_ENV = 'development'; // Required for VueDevTools
 
+/**
+ * Drop the square (1x1) variants from flag-icons: only the rectangular ones are used
+ * (see Template::flag() in modular-forms). Avoids shipping 278 unused SVG files.
+ */
+const removeSquareFlags = () => ({
+    name: 'remove-square-flags',
+    enforce: 'pre',
+    transform(code, id) {
+        if (/flag-icons\/css\/[^/]+\.css/.test(id)) {
+            return { code: code.replace(/\.fi-[\w-]+\.fis\s*\{[^}]*\}/g, ''), map: null };
+        }
+    },
+});
+
 export default defineConfig({
     build: {
         minify: true,
@@ -84,6 +98,7 @@ export default defineConfig({
             ],
             refresh: true,
         }),
+        removeSquareFlags(),
         tailwindcss(),
         vue({
             template: {
