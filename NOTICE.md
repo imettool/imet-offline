@@ -1,6 +1,6 @@
 imet
 
-version: 3.1.0
+version: 3.1.1
 
 Copyright (C) 2025 European Union
 
@@ -14,7 +14,7 @@ __akp/modular-forms 4.5.1__
   * Copyright: 
     * Copyright (C) 2026 European Union 
 
-__imettool/imet-core 3.12.0__
+__imettool/imet-core 3.12.1__
   * https://github.com/imettool/imet-core
   * License: EUPL-1.2
   * Copyright: 
