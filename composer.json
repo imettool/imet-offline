@@ -10,7 +10,7 @@
         "imettool/imet-core": "3.12.1",
         "laravel/framework": "13.46.0",
         "laravel/ui": "^4.6.4",
-        "nativephp/desktop": "2.4.0",
+        "nativephp/desktop": "2.6.0",
         "opcodesio/log-viewer": "^3.24.2",
         "spatie/laravel-csp": "^3.32.0",
         "spatie/laravel-ignition": "^2.13"

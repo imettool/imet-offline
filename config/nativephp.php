@@ -156,6 +156,13 @@ return [
         'auto_install_on_app_quit' => env('NATIVEPHP_AUTO_INSTALL_ON_APP_QUIT', true),
 
         /**
+         * The update channel to follow, e.g. "beta". Null keeps electron-updater's
+         * default: "latest", or the channel of the running version when it is a
+         * pre-release.
+         */
+        'channel' => env('NATIVEPHP_UPDATER_CHANNEL'),
+
+        /**
          * The updater provider to use.
          * Supported: "github", "s3", "spaces"
          * Note: The "s3" provider is compatible with S3-compatible services like Cloudflare R2.
@@ -201,6 +208,20 @@ return [
                 'path' => env('NATIVEPHP_UPDATER_PATH'),
             ],
         ],
+    ],
+
+    /**
+     * Electron can health-check the PHP server and restart it when it stops answering.
+     * Keep it disabled: the server handles one request at a time, so during the setup imports
+     * (species and protected areas, which take minutes) it cannot answer the health checks:
+     * it would be considered hung and killed in the middle of the import.
+     * Times are in seconds.
+     */
+    'watchdog' => [
+        'enabled' => env('NATIVEPHP_WATCHDOG_ENABLED', false),
+        'interval' => 30,
+        'timeout' => 10,
+        'misses' => 3,
     ],
 
     /**
