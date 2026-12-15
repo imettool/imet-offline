@@ -58,10 +58,10 @@ imet_offline/
 │   ├── Events/                  TaskProgressing, ZoomIn/Out/Reset hotkey events
 │   ├── Helpers/                 Domain helpers — most extend imet-core equivalents
 │   ├── Http/
-│   │   ├── Controllers/         SetupController, SettingsController, UserController
+│   │   ├── Controllers/         SetupController, SettingsController, UserController, ZoomController
 │   │   └── Middleware/Authenticate.php  forces login of user id=0
 │   ├── Jobs/                    DummyJob
-│   ├── Listeners/               AppListener, MigrationsListener, UpdaterListener
+│   ├── Listeners/               AppListener, MigrationsListener, UpdaterListener, ZoomListener
 │   ├── Models/                  User, Country, ProtectedArea, Settings
 │   └── Providers/
 │       ├── AppServiceProvider.php          registers selection list, custom_text validator
@@ -109,6 +109,7 @@ imet_offline/
 | PATCH  | `/update_offline_user` | `update_offline_user` | `SettingsController@user`                      |
 | POST   | `/file/upload`         | `upload.file`         | `ModularForms\…\UploadFileController@upload`   |
 | GET    | `/file/{hash}`         | `file`                | `ModularForms\…\UploadFileController@download` |
+| POST   | `/zoom/{action}`       | `zoom`                | `ZoomController`                               |
 | GET    | `/info`                | —                     | `phpinfo()` (debug)                            |
 
 All web routes are implicitly authenticated via the `Authenticate` middleware, which force-logs in user id=0.
@@ -125,9 +126,11 @@ All web routes are implicitly authenticated via the `Authenticate` middleware, w
 | `App\Helpers\ProtectedAreaUpdaterCSV`    | Orchestrates WDPA/OECM ZIP extraction + CSV chunked parsing, emits progress events.                                                                       |
 | `App\Helpers\SelectionList`              | Resolver override (modular-forms): non-filtered country list.                                                                                             |
 | `App\Helpers\DependencyParser`           | NOTICE.md generation                                                                                                                                      |
+| `App\Helpers\Zoom`                       | Zoom of the whole webview (Electron `webContents`), 50–200 %, stored in the NativePHP settings and re-applied on each page load.                          |
 | `App\Listeners\AppListener`              | Hooks `Native\Desktop\Events\App\ApplicationBooted` → boot logging + autoupdater check.                                                                   |
 | `App\Listeners\UpdaterListener`          | Logs every NativePHP AutoUpdater event                                                                                                                    |
 | `App\Listeners\MigrationsListener`       | Logs migration start/end.                                                                                                                                 |
+| `App\Listeners\ZoomListener`             | Changes the zoom when a zoom hotkey is pressed.                                                                                                           |
 | `App\Providers\NativeAppServiceProvider` | Opens main window (1200×800), registers Zoom hotkeys (with multiple keymaps for ITA layout), sets PHP ini directives (2 GB upload, no execution timeout). |
 | `App\Providers\AppServiceProvider`       | Registers SelectionList resolver; defines `custom_text` validator (unicode + a few punctuation chars).                                                    |
 
