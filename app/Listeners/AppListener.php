@@ -18,7 +18,6 @@
 namespace App\Listeners;
 
 use App\Helpers\ImetEnv;
-use App\Jobs\InitializeOfflineTool;
 use Illuminate\Support\Facades\App;
 use Log;
 use Native\Desktop\Events\App\ApplicationBooted;
@@ -31,13 +30,6 @@ class AppListener
         // Log the application booted event
         Log::info('Booting application...');
         Log::info('Current version: '.ImetEnv::getVersion());
-
-        // First boot: onetime modifications
-        if (App::environment('production')) {
-            Log::info('Checking if one-time configurations are needed...');
-            dispatch_sync(new InitializeOfflineTool);
-        }
-
         Log::info('Application booted successfully.');
 
         // Check for updates

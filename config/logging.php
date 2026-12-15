@@ -68,7 +68,9 @@ return [
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),
-            'level' => env('LOG_LEVEL', 'debug'),
+            // NativePHP builds always write LOG_LEVEL=warning into the bundled .env:
+            // force debug inside the desktop app so the log stays useful for support.
+            'level' => env('NATIVEPHP_RUNNING', false) ? 'debug' : env('LOG_LEVEL', 'debug'),
             'days' => env('LOG_DAILY_DAYS', 60),
             'replace_placeholders' => true,
         ],

@@ -60,7 +60,7 @@ imet_offline/
 │   ├── Http/
 │   │   ├── Controllers/         SetupController, SettingsController, UserController
 │   │   └── Middleware/Authenticate.php  forces login of user id=0
-│   ├── Jobs/InitializeOfflineTool.php   first-boot env / app-update.yml patcher
+│   ├── Jobs/                    DummyJob
 │   ├── Listeners/               AppListener, MigrationsListener, UpdaterListener
 │   ├── Models/                  User, Country, ProtectedArea, Settings
 │   └── Providers/
@@ -125,8 +125,7 @@ All web routes are implicitly authenticated via the `Authenticate` middleware, w
 | `App\Helpers\ProtectedAreaUpdaterCSV`    | Orchestrates WDPA/OECM ZIP extraction + CSV chunked parsing, emits progress events.                                                                       |
 | `App\Helpers\SelectionList`              | Resolver override (modular-forms): non-filtered country list.                                                                                             |
 | `App\Helpers\DependencyParser`           | NOTICE.md generation                                                                                                                                      |
-| `App\Jobs\InitializeOfflineTool`         | First-prod-boot patcher: forces `LOG_LEVEL=debug` in `.env`; injects updater token into `app-update.yml`; relaunches if either changed.                   |
-| `App\Listeners\AppListener`              | Hooks `Native\Desktop\Events\App\ApplicationBooted` → init job + autoupdater check.                                                                       |
+| `App\Listeners\AppListener`              | Hooks `Native\Desktop\Events\App\ApplicationBooted` → boot logging + autoupdater check.                                                                   |
 | `App\Listeners\UpdaterListener`          | Logs every NativePHP AutoUpdater event                                                                                                                    |
 | `App\Listeners\MigrationsListener`       | Logs migration start/end.                                                                                                                                 |
 | `App\Providers\NativeAppServiceProvider` | Opens main window (1200×800), registers Zoom hotkeys (with multiple keymaps for ITA layout), sets PHP ini directives (2 GB upload, no execution timeout). |
@@ -155,8 +154,9 @@ Long-running steps (3, 4) emit `TaskProgressing` events to drive Vue progress ba
 `AppListener` (on NativePHP `ApplicationBooted` event):
 
 1. Logs the boot.
-2. In production only: dispatches `InitializeOfflineTool` synchronously (one-time `.env` and `app-update.yml` patcher).
-3. In production only: triggers `AutoUpdater::checkForUpdates()`.
+2. In production only: triggers `AutoUpdater::checkForUpdates()`.
+
+The production log level is forced to `debug` in `config/logging.php` (NativePHP builds write `LOG_LEVEL=warning` into the bundled `.env`).
 
 ## 8. Development Setup
 

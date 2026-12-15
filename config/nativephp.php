@@ -100,6 +100,30 @@ return [
         'node_modules',
         '*/tests',
         'tests',
+        '_ide_helper.php',
+        '.phpstorm.meta.php',
+
+        // Dev-only sample data: production users upload the WDPA dataset themselves
+        'database/WDPA_*.csv',
+
+        // VCS metadata of packages installed from source
+        'vendor/*/*/.git',
+
+        // Vendor files never read at runtime. The installer pays per file (antivirus
+        // scan + copy), so every file shipped slows down install and updates.
+        // Note: fnmatch's "*" also matches "/", so these apply at any depth.
+        'vendor/*.md',
+        'vendor/*.stub',
+        'vendor/*/docs',
+        'vendor/*/doc',
+        'vendor/*/Tests',
+        // Vue/JS sources: only needed by Vite at build time (compiled into public/build)
+        'vendor/imettool/imet-core/src/resources/assets',
+        // Carbon locales: keep only en, es, fr, pt (the app's languages)
+        'vendor/nesbot/carbon/src/Carbon/Lang/[!efp]*',
+        'vendor/nesbot/carbon/src/Carbon/Lang/e[!ns]*',
+        'vendor/nesbot/carbon/src/Carbon/Lang/f[!r]*',
+        'vendor/nesbot/carbon/src/Carbon/Lang/p[!t]*',
     ],
 
     /**
