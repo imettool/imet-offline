@@ -20,6 +20,7 @@ namespace App\Providers;
 use App\Events\ZoomInHotKeyPressed;
 use App\Events\ZoomOutHotKeyPressed;
 use App\Events\ZoomResetHotKeyPressed;
+use App\Helpers\Zoom;
 use Native\Desktop\Contracts\ProvidesPhpIni;
 use Native\Desktop\Facades\GlobalShortcut;
 use Native\Desktop\Facades\Window;
@@ -37,6 +38,7 @@ class NativeAppServiceProvider implements ProvidesPhpIni
             ->height(800)
             ->resizable()
             ->hideMenu()
+            ->zoomFactor(Zoom::factor())
             ->title(trans('offline.title'));
 
         // Register global shortcuts
