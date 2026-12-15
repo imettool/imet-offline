@@ -22,12 +22,18 @@ use Native\Desktop\Drivers\Electron\Commands\BuildCommand;
 
 class Build extends Command
 {
-    protected $signature = 'imet:build';
+    protected $signature = 'imet:build
+        {--clean : clean the development environment before building}';
 
     protected $description = 'Build the IMET Offline application';
 
     public function handle(): int
     {
+        // Clean the development environment before building
+        if ($this->option('clean') && $this->call(ResetDevEnv::class) !== self::SUCCESS) {
+            return self::FAILURE;
+        }
+
         // Publish a new release to GitHub using NativePHP
         $this->call(BuildCommand::class, [
             'os' => 'win',
