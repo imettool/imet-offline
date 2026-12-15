@@ -106,6 +106,11 @@ return [
         // Dev-only sample data: production users upload the WDPA dataset themselves
         'database/WDPA_*.csv',
 
+        // Dev-only commands: ResetDevEnv wipes the database and the app data, so it must never be shipped
+        'app/Console/Commands/Build.php',
+        'app/Console/Commands/Publish.php',
+        'app/Console/Commands/ResetDevEnv.php',
+
         // VCS metadata of packages installed from source
         'vendor/*/*/.git',
 
