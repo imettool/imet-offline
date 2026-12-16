@@ -35,16 +35,17 @@ export default class ProtectedPlanetUploadApp extends Base {
                     type: String,
                     default: null
                 },
-                interrupted: Boolean,
+                progress: Number,
             },
 
             setup(props, context) {
 
                 let records = reactive(props.records)
-                let uploaded = ref(props.interrupted);
-                let storeStarted = ref(false);
-                let storeCompleted = ref(false);
-                let storeProgress = ref(0);
+                // Not null if the import has already been started: e.g. the page was reloaded after a PHP restart
+                let uploaded = ref(props.progress !== null);
+                let storeStarted = ref(props.progress !== null);
+                let storeCompleted = ref(props.progress === 100);
+                let storeProgress = ref(props.progress ?? 0);
 
                 const Payload = window.ModularForms.Helpers.Payload;
 
@@ -76,8 +77,7 @@ export default class ProtectedPlanetUploadApp extends Base {
                     storeCompleted.value = progress === 100;
                 }
 
-                // e.g. the page was reloaded after a PHP restart
-                if(props.interrupted){
+                if(storeStarted.value && !storeCompleted.value){
                     run(null);
                 }
 

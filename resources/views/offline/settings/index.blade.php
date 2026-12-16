@@ -24,7 +24,8 @@ use ModularForms\Models\Module;
             'dataset_upload' => Module::$upload_object
         ],
         'save_url' => route('setup.wdpas.save'),
-        'interrupted' => ProtectedAreasImport::isInterrupted()
+        // Once completed, a new dataset can be uploaded
+        'progress' => ProtectedAreasImport::isInterrupted() ? ProtectedAreasImport::progress() : null
     ]])
 
 @endsection

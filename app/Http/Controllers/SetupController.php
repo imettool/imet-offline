@@ -166,7 +166,7 @@ class SetupController extends Controller
                     'dataset_upload' => Module::$upload_object,
                 ],
                 'save_url' => route('setup.wdpas.save'),
-                'interrupted' => ProtectedAreasImport::isInterrupted(),
+                'progress' => ProtectedAreasImport::progress(),
             ],
         ]);
     }
