@@ -18,11 +18,10 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\ImetEnv;
-use App\Helpers\ProtectedAreaUpdaterCSV;
-use App\Helpers\SpeciesUpdater;
+use App\Helpers\ProtectedAreasImport;
+use App\Helpers\SpeciesImport;
 use App\Models\User;
 use Auth;
-use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -32,7 +31,7 @@ use Illuminate\View\View;
 use ModularForms\Helpers\File\File;
 use ModularForms\Models\Module;
 use ModularForms\Models\Traits\Payload;
-use Str;
+use Throwable;
 
 class SetupController extends Controller
 {
@@ -50,6 +49,15 @@ class SetupController extends Controller
      */
     public function index(): Redirector|RedirectResponse
     {
+        // If an import was interrupted (e.g. app closed), go back to its page, which continues it
+        if (SpeciesImport::isInterrupted()) {
+            return to_route('setup.species');
+        }
+
+        if (ProtectedAreasImport::isInterrupted()) {
+            return to_route('setup.wdpas');
+        }
+
         // If first boot, redirect to the setup page
         if (ImetEnv::isFirstBoot()) {
             return to_route('setup.info');
@@ -126,18 +134,22 @@ class SetupController extends Controller
             'timeline' => self::TIMELINE,
             'vueData' => [
                 'save_url' => route('setup.species.save'),
-                'job_id' => Str::uuid()->toString(),
+                'progress' => SpeciesImport::progress(),
             ],
         ]);
     }
 
+    /**
+     * Execute a step of the species import
+     */
     public function species_save(Request $request): JsonResponse
     {
-        $jobId = $request->input('job_id');
-        SpeciesUpdater::insertSpeciesAndVernacularNames($jobId);
+        if ($request->boolean('start')) {
+            SpeciesImport::start();
+        }
 
         return new JsonResponse([
-            'status' => 'success',
+            'progress' => SpeciesImport::step(),
         ]);
     }
 
@@ -154,27 +166,25 @@ class SetupController extends Controller
                     'dataset_upload' => Module::$upload_object,
                 ],
                 'save_url' => route('setup.wdpas.save'),
-                'job_id' => Str::uuid()->toString(),
+                'interrupted' => ProtectedAreasImport::isInterrupted(),
             ],
         ]);
     }
 
     /**
-     * Save the protected areas' dataset.
+     * Execute a step of the protected areas' import
      *
-     * @throws Exception
+     * @throws Throwable
      */
     public function wdpas_save(Request $request): JsonResponse
     {
-        $records = Payload::decode($request->input('records'));
-        $zipFilePath = Storage::disk(File::TEMP_STORAGE)->path($records['dataset_upload']['temp_filename']);
-        $originalFilename = Storage::disk(File::TEMP_STORAGE)->path($records['dataset_upload']['original_filename']);
-        $jobId = $request->input('job_id');
-
-        ProtectedAreaUpdaterCSV::updateProtectedAreasAndOECMs($zipFilePath, basename($originalFilename), $jobId);
+        if ($request->boolean('start')) {
+            $records = Payload::decode($request->input('records'));
+            ProtectedAreasImport::start(Storage::disk(File::TEMP_STORAGE)->path($records['dataset_upload']['temp_filename']));
+        }
 
         return new JsonResponse([
-            'status' => 'success',
+            'progress' => ProtectedAreasImport::step(),
         ]);
     }
 

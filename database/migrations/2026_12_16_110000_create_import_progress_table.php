@@ -15,29 +15,30 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-namespace App\Helpers;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
-use App\Events\TaskProgressing;
-use ImetCore\Helpers\SpeciesUpdater as CoreSpeciesUpdater;
-
-/**
- * Override ImetCore\Helpers\SpeciesUpdater: define logging and event dispatching
- */
-class SpeciesUpdater extends CoreSpeciesUpdater
+return new class extends Migration
 {
-    protected static function logInfo(string $message, bool $verbose = false): void
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
     {
-        OfflineLog::info($message, $verbose);
+        // Position reached by each import (see App\Helpers\ResumableImport)
+        Schema::create('import_progress', function (Blueprint $table): void {
+            $table->string('name')->primary();
+            $table->json('state');
+            $table->unsignedTinyInteger('progress');
+        });
     }
 
-    protected static function logError(string $message, bool $verbose = false): void
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
     {
-        OfflineLog::error($message, $verbose);
+        Schema::dropIfExists('import_progress');
     }
-
-    protected static function dispatchEvent($jobId, float $progress): void
-    {
-        event(new TaskProgressing($jobId, $progress));
-        OfflineLog::info('Progress: '.$progress, true);
-    }
-}
+};

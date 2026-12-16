@@ -2,6 +2,7 @@
 /** @var Array $vueData */
 /** @var Array $user */
 
+use App\Helpers\ProtectedAreasImport;
 use ModularForms\Helpers\DOM;
 use ModularForms\Helpers\Template;
 use ModularForms\Models\Module;
@@ -23,7 +24,7 @@ use ModularForms\Models\Module;
             'dataset_upload' => Module::$upload_object
         ],
         'save_url' => route('setup.wdpas.save'),
-        'job_id' => Str::uuid()->toString()
+        'interrupted' => ProtectedAreasImport::isInterrupted()
     ]])
 
 @endsection

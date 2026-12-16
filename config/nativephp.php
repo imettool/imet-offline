@@ -248,13 +248,12 @@ return [
 
     /**
      * Electron can health-check the PHP server and restart it when it stops answering.
-     * Keep it disabled: the server handles one request at a time, so during the setup imports
-     * (species and protected areas, which take minutes) it cannot answer the health checks:
-     * it would be considered hung and killed in the middle of the import.
+     * The server handles one request at a time and a busy server cannot answer: after about 70 seconds it is
+     * considered hung and killed. Long tasks must be split in short requests (see App\Helpers\ResumableImport).
      * Times are in seconds.
      */
     'watchdog' => [
-        'enabled' => env('NATIVEPHP_WATCHDOG_ENABLED', false),
+        'enabled' => env('NATIVEPHP_WATCHDOG_ENABLED', true),
         'interval' => 30,
         'timeout' => 10,
         'misses' => 3,

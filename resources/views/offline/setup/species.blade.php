@@ -40,7 +40,7 @@ use ModularForms\Helpers\Template;
 
             <div class="text-lg font-bold italic mt-2 mb-4">@lang('setup.please_follow_instructions')</div>
 
-            <div class="setup_instructions" id="species_setup">
+            <div class="setup_instructions" id="species_setup" v-cloak>
 
                 <div>
                     <div class=""><i class="fa-solid fa-play"></i></div>
