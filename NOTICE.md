@@ -1,6 +1,6 @@
 imet
 
-version: 3.1.1
+version: 3.2.0
 
 Copyright (C) 2025 European Union
 
@@ -32,7 +32,7 @@ __laravel/ui v4.6.4__
   * Copyright: 
     * Copyright (c) Taylor Otwell 
 
-__nativephp/desktop 2.4.0__
+__nativephp/desktop 2.6.0__
   * https://github.com/NativePHP/desktop
   * License: MIT
   * Copyright: 
