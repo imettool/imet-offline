@@ -30,9 +30,14 @@ return [
         'available' => 'Nueva versión disponible',
         'not_available' => 'Estás usando la última versión.',
         'downloading' => 'Descargando nueva versión...',
-        'downloaded' => 'Nueva versión descargada con éxito. Cierra la aplicación para aplicar la actualización.',
+        'downloaded' => 'Nueva versión descargada con éxito. La aplicación se reiniciará para aplicar la actualización.',
         'cancelled' => 'Actualización cancelada.',
         'error' => 'Ocurrió un error al recuperar la actualización',
+
+        'prompt_message' => 'La versión :version está disponible. ¿Quieres actualizar ahora?',
+        'prompt_detail' => 'La actualización se descargará y, a continuación, la aplicación se cerrará y se reiniciará para instalarla. Guarda tu trabajo antes de continuar y no apagues el ordenador hasta que la aplicación se haya reiniciado.',
+        'prompt_accept' => 'Actualizar ahora',
+        'prompt_later' => 'Más tarde',
 
     ],
 

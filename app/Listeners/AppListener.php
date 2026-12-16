@@ -18,24 +18,29 @@
 namespace App\Listeners;
 
 use App\Helpers\ImetEnv;
+use App\Helpers\UpdatePrompt;
 use Illuminate\Support\Facades\App;
 use Log;
 use Native\Desktop\Events\App\ApplicationBooted;
+use Native\Desktop\Events\Windows\WindowShown;
 use Native\Desktop\Facades\AutoUpdater;
 
 class AppListener
 {
-    public function handle(ApplicationBooted $event): void
+    public function handle(ApplicationBooted|WindowShown $event): void
     {
+        if ($event instanceof WindowShown) {
+            // Check for updates only now: the dialog would open behind the splash screen and block the page load
+            if (UpdatePrompt::enable() && App::environment('production')) {
+                AutoUpdater::checkForUpdates();
+            }
+
+            return;
+        }
+
         // Log the application booted event
         Log::info('Booting application...');
         Log::info('Current version: '.ImetEnv::getVersion());
         Log::info('Application booted successfully.');
-
-        // Check for updates
-        if (App::environment('production')) {
-            AutoUpdater::checkForUpdates();
-        }
-
     }
 }

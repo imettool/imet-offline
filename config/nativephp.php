@@ -183,7 +183,7 @@ return [
          * to false to only check for updates on startup, then call
          * AutoUpdater::downloadUpdate() once the user agrees.
          */
-        'auto_download' => env('NATIVEPHP_UPDATER_AUTO_DOWNLOAD', true),
+        'auto_download' => env('NATIVEPHP_UPDATER_AUTO_DOWNLOAD', false),
 
         /**
          * Whether a downloaded update should be installed automatically
