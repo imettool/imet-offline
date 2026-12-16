@@ -2,15 +2,15 @@
     "name": "imettool/imet",
     "description": "Imet Offline Tool",
     "license": "GPL-3.0-only",
-    "version": "3.1.1",
+    "version": "3.2.0",
     "require": {
         "php": "8.4.*",
         "ext-zip": "*",
         "akp/modular-forms": "4.5.1",
-        "imettool/imet-core": "3.12.1",
+        "imettool/imet-core": "3.13.0",
         "laravel/framework": "13.46.0",
         "laravel/ui": "^4.6.4",
-        "nativephp/desktop": "2.4.0",
+        "nativephp/desktop": "2.6.0",
         "opcodesio/log-viewer": "^3.24.2",
         "spatie/laravel-csp": "^3.32.0",
         "spatie/laravel-ignition": "^2.13"
@@ -20,7 +20,7 @@
         "driftingly/rector-laravel": "^2.7.3",
         "fakerphp/faker": "^1.24.1",
         "larastan/larastan": "^3.16.0",
-        "laravel/pint": "^1.32.3",
+        "laravel/pint": "^1.32.4",
         "nunomaduro/collision": "^8.9.6",
         "rector/rector": "^2.9.4"
     },

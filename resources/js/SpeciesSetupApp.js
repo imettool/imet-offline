@@ -17,6 +17,7 @@ import Base from "@modular-forms/js/apps/Base.js";
 
 import {reactive, ref, watch, toRaw} from "vue";
 
+import runImport from "./importRunner.js";
 import progressBar from "@imet-core/js/templates/progress_bar.vue";
 
 
@@ -29,48 +30,37 @@ export default class SpeciesSetupApp extends Base {
 
             props: {
                 save_url: String,
-                job_id: String,
+                progress: Number,
             },
 
             setup(props, context) {
 
-                let taskStarted = ref(false);
-                let taskCompleted = ref(false);
-                let taskProgress = ref(0);
-
-                window.Native.on("App\\Events\\TaskProgressing", (payload, event) => {
-                    if(payload.jobId === props.job_id){
-                        updateProgress(payload.progress);
-                    }
-                });
+                // Not null if the import has already been started: e.g. the page was reloaded after a PHP restart
+                let taskStarted = ref(props.progress !== null);
+                let taskCompleted = ref(props.progress === 100);
+                let taskProgress = ref(props.progress ?? 0);
 
                 function storeDataset(){
-                    let payload = {
-                        _method: 'PATCH',
-                        job_id: props.job_id
-                    }
+                    run({});
+                }
 
+                function run(startPayload){
                     taskStarted.value = true;
 
-                    fetch(props.save_url, {
-                        method: 'POST',
-                        headers: {
-                            "Content-Type": "application/json",
-                            "X-CSRF-Token": window.Laravel.csrfToken,
-                        },
-                        body: JSON.stringify(payload),
-                    })
-                        .then()
+                    runImport(props.save_url, startPayload, updateProgress)
                         .catch(function (error) {
-                            console.error(error)
+                            console.error(error);
+                            taskStarted.value = false;  // show the button again: it continues the import
                         });
                 }
+
                 function updateProgress(progress){
-                    progress = parseInt(progress);
-                   taskProgress.value = progress;
-                    if(progress >= 100){
-                       taskCompleted.value = true;
-                    }
+                    taskProgress.value = progress;
+                    taskCompleted.value = progress === 100;
+                }
+
+                if(taskStarted.value && !taskCompleted.value){
+                    run(null);
                 }
 
                 return {

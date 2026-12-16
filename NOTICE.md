@@ -1,6 +1,6 @@
 imet
 
-version: 3.1.1
+version: 3.2.0
 
 Copyright (C) 2025 European Union
 
@@ -14,7 +14,7 @@ __akp/modular-forms 4.5.1__
   * Copyright: 
     * Copyright (C) 2026 European Union 
 
-__imettool/imet-core 3.12.1__
+__imettool/imet-core 3.13.0__
   * https://github.com/imettool/imet-core
   * License: EUPL-1.2
   * Copyright: 
@@ -32,7 +32,7 @@ __laravel/ui v4.6.4__
   * Copyright: 
     * Copyright (c) Taylor Otwell 
 
-__nativephp/desktop 2.4.0__
+__nativephp/desktop 2.6.0__
   * https://github.com/NativePHP/desktop
   * License: MIT
   * Copyright: 

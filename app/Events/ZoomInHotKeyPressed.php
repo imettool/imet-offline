@@ -21,8 +21,9 @@ use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
+use Native\Desktop\Events\Contracts\DispatchableFromNative;
 
-class ZoomInHotKeyPressed
+class ZoomInHotKeyPressed implements DispatchableFromNative
 {
     use Dispatchable;
     use InteractsWithSockets;

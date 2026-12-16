@@ -42,7 +42,7 @@ $isSetup = Str::contains(Route::current()->getName(), 'setup');
 
         <div class="text-lg font-bold italic mt-2 mb-4">@lang('setup.please_follow_instructions')</div>
 
-        <div class="setup_instructions" id="protected_planet_upload">
+        <div class="setup_instructions" id="protected_planet_upload" v-cloak>
 
             <!-- Browse -->
             <div>

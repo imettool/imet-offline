@@ -18,6 +18,7 @@
 use App\Http\Controllers\LogsController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SetupController;
+use App\Http\Controllers\ZoomController;
 use Illuminate\Support\Facades\Route;
 use ImetCore\Middleware\SetLocale;
 use ModularForms\Controllers\UploadFileController;
@@ -47,6 +48,9 @@ Route::middleware([SetLocale::class, 'web'])->group(function (): void {
     // ###### File upload/download ######
     Route::post('file/upload', [UploadFileController::class, 'upload'])->name('upload.file');
     Route::get('file/{hash}', [UploadFileController::class, 'download'])->name('file');
+
+    // Zoom (sidebar buttons and page load)
+    Route::post('zoom/{action}', ZoomController::class)->whereIn('action', ['in', 'out', 'reset', 'apply'])->name('zoom');
 
     // Debug/dev
     Route::get('log-list', [LogsController::class, 'index'])->name('log-list');

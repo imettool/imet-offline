@@ -18,6 +18,7 @@ import Base from "@modular-forms/js/apps/Base.js";
 import {reactive, ref, watch} from "vue";
 
 import uploadFile from "@modular-forms/js/inputs/upload.vue";
+import runImport from "./importRunner.js";
 import progressBar from "@imet-core/js/templates/progress_bar.vue";
 
 
@@ -34,16 +35,17 @@ export default class ProtectedPlanetUploadApp extends Base {
                     type: String,
                     default: null
                 },
-                job_id: String,
+                progress: Number,
             },
 
             setup(props, context) {
 
                 let records = reactive(props.records)
-                let uploaded = ref(false);
-                let storeStarted = ref(false);
-                let storeCompleted = ref(false);
-                let storeProgress = ref(0);
+                // Not null if the import has already been started: e.g. the page was reloaded after a PHP restart
+                let uploaded = ref(props.progress !== null);
+                let storeStarted = ref(props.progress !== null);
+                let storeCompleted = ref(props.progress === 100);
+                let storeProgress = ref(props.progress ?? 0);
 
                 const Payload = window.ModularForms.Helpers.Payload;
 
@@ -51,46 +53,32 @@ export default class ProtectedPlanetUploadApp extends Base {
                     toggleUploaded();
                 });
 
-                window.Native.on("App\\Events\\TaskProgressing", (payload, event) => {
-                    if(payload.jobId === props.job_id){
-                        updateProgress(payload.progress);
-                    }
-                });
-
                 function toggleUploaded(){
                     uploaded.value = records['dataset_upload']['temp_filename'] !== null;
                 }
 
                 function storeDataset(){
+                    run({records: Payload.encode(records)});
+                }
 
-                    let payload = {
-                        _method: 'PATCH',
-                        records: Payload.encode(records),
-                        job_id: props.job_id
-                    }
-
+                function run(startPayload){
                     storeStarted.value = true;
 
-                    fetch(props.save_url, {
-                        method: 'POST',
-                        headers: {
-                            "Content-Type": "application/json",
-                            "X-CSRF-Token": window.Laravel.csrfToken,
-                        },
-                        body: JSON.stringify(payload),
-                    })
-                        .then()
+                    runImport(props.save_url, startPayload, updateProgress)
                         .catch(function (error) {
-                            console.error(error)
+                            console.error(error);
+                            storeStarted.value = false;  // show the button again (if there is a file to import)
+                            toggleUploaded();
                         });
                 }
 
                 function updateProgress(progress){
-                    progress = parseInt(progress);
                     storeProgress.value = progress;
-                    if(progress >= 100){
-                        storeCompleted.value = true;
-                    }
+                    storeCompleted.value = progress === 100;
+                }
+
+                if(storeStarted.value && !storeCompleted.value){
+                    run(null);
                 }
 
                 return {

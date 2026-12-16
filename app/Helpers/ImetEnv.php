@@ -23,10 +23,11 @@ class ImetEnv extends \ImetCore\Helpers\ImetEnv
 {
     /**
      * Check if the application is in its first boot and the setup process should be run.
+     * Until the species import is completed the setup is not done, even if some species are already there.
      */
     public static function isFirstBoot(): bool
     {
-        return Species::query()->count() < 10;
+        return Species::query()->count() < 10 || SpeciesImport::isInterrupted();
     }
 
     /**
