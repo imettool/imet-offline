@@ -17,6 +17,7 @@
 
 namespace App\Listeners;
 
+use App\Helpers\UpdatePrompt;
 use Log;
 use Native\Desktop\Events\AutoUpdater\CheckingForUpdate;
 use Native\Desktop\Events\AutoUpdater\DownloadProgress;
@@ -25,6 +26,7 @@ use Native\Desktop\Events\AutoUpdater\UpdateAvailable;
 use Native\Desktop\Events\AutoUpdater\UpdateCancelled;
 use Native\Desktop\Events\AutoUpdater\UpdateDownloaded;
 use Native\Desktop\Events\AutoUpdater\UpdateNotAvailable;
+use Native\Desktop\Facades\AutoUpdater;
 
 class UpdaterListener
 {
@@ -40,12 +42,16 @@ class UpdaterListener
             Log::info(trans('offline.update.checking'));
         } elseif ($event instanceof UpdateAvailable) {
             Log::info(trans('offline.update.available').':'.$event->version);
+            if (UpdatePrompt::accepted($event->version)) {
+                AutoUpdater::downloadUpdate();
+            }
         } elseif ($event instanceof UpdateNotAvailable) {
             Log::info(trans('offline.update.not_available'));
         } elseif ($event instanceof DownloadProgress) {
             Log::info(trans('offline.update.downloading').':'.$event->percent);
         } elseif ($event instanceof UpdateDownloaded) {
             Log::info(trans('offline.update.downloaded'));
+            AutoUpdater::quitAndInstall();
         } elseif ($event instanceof UpdateCancelled) {
             Log::info(trans('offline.update.cancelled'));
         } elseif ($event instanceof Error) {

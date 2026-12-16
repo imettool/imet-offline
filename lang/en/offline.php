@@ -29,9 +29,14 @@ return [
         'available' => 'New version available',
         'not_available' => 'You are using the latest version.',
         'downloading' => 'Downloading new version...',
-        'downloaded' => 'New version downloaded successfully. Close the application to apply the update.',
+        'downloaded' => 'New version downloaded successfully. The application is going to restart to apply the update.',
         'cancelled' => 'Update cancelled.',
         'error' => 'Error occurred while retrieving update',
+
+        'prompt_message' => 'Version :version is available. Do you want to update now?',
+        'prompt_detail' => 'The update will be downloaded, then the application will close and restart to install it. Save your work before continuing, and do not turn off the computer until the application has restarted.',
+        'prompt_accept' => 'Update now',
+        'prompt_later' => 'Later',
 
     ],
 

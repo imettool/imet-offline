@@ -30,9 +30,14 @@ return [
         'available' => 'Nouvelle version disponible',
         'not_available' => 'Vous utilisez la dernière version.',
         'downloading' => 'Téléchargement de la nouvelle version...',
-        'downloaded' => 'Nouvelle version téléchargée avec succès. Fermez l\'application pour appliquer la mise à jour.',
+        'downloaded' => 'Nouvelle version téléchargée avec succès. L\'application va redémarrer pour appliquer la mise à jour.',
         'cancelled' => 'Mise à jour annulée.',
         'error' => 'Une erreur est survenue lors de la récupération de la mise à jour',
+
+        'prompt_message' => 'La version :version est disponible. Voulez-vous effectuer la mise à jour maintenant ?',
+        'prompt_detail' => 'La mise à jour sera téléchargée, puis l\'application se fermera et redémarrera pour l\'installer. Enregistrez votre travail avant de continuer et n\'éteignez pas l\'ordinateur tant que l\'application n\'a pas redémarré.',
+        'prompt_accept' => 'Mettre à jour maintenant',
+        'prompt_later' => 'Plus tard',
 
     ],
 

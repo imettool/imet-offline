@@ -126,9 +126,10 @@ All web routes are implicitly authenticated via the `Authenticate` middleware, w
 | `App\Helpers\ProtectedAreaUpdaterCSV`    | Orchestrates WDPA/OECM ZIP extraction + CSV chunked parsing, emits progress events.                                                                       |
 | `App\Helpers\SelectionList`              | Resolver override (modular-forms): non-filtered country list.                                                                                             |
 | `App\Helpers\DependencyParser`           | NOTICE.md generation                                                                                                                                      |
+| `App\Helpers\UpdatePrompt`               | Native dialog asking whether to install an available update, in the user's language, once per launch.                                                     |
 | `App\Helpers\Zoom`                       | Zoom of the whole webview (Electron `webContents`), 50–200 %, stored in the NativePHP settings and re-applied on each page load.                          |
-| `App\Listeners\AppListener`              | Hooks `Native\Desktop\Events\App\ApplicationBooted` → boot logging + autoupdater check.                                                                   |
-| `App\Listeners\UpdaterListener`          | Logs every NativePHP AutoUpdater event                                                                                                                    |
+| `App\Listeners\AppListener`              | Boot logging on `ApplicationBooted`; autoupdater check on the first `WindowShown`.                                                                        |
+| `App\Listeners\UpdaterListener`          | Logs every NativePHP AutoUpdater event; downloads an update if the user accepts it, then restarts the app to install it.                                  |
 | `App\Listeners\MigrationsListener`       | Logs migration start/end.                                                                                                                                 |
 | `App\Listeners\ZoomListener`             | Changes the zoom when a zoom hotkey is pressed.                                                                                                           |
 | `App\Providers\NativeAppServiceProvider` | Opens main window (1200×800), registers Zoom hotkeys (with multiple keymaps for ITA layout), sets PHP ini directives (2 GB upload, no execution timeout). |
@@ -154,10 +155,11 @@ Long-running steps (3, 4) emit `TaskProgressing` events to drive Vue progress ba
 
 ### Subsequent boots
 
-`AppListener` (on NativePHP `ApplicationBooted` event):
+`AppListener`:
 
-1. Logs the boot.
-2. In production only: triggers `AutoUpdater::checkForUpdates()`.
+1. On `ApplicationBooted`: logs the boot.
+2. On the first `WindowShown`, in production only: triggers `AutoUpdater::checkForUpdates()` (not earlier, or the
+   update dialog would open behind the splash screen).
 
 The production log level is forced to `debug` in `config/logging.php` (NativePHP builds write `LOG_LEVEL=warning` into the bundled `.env`).
 
@@ -282,11 +284,13 @@ The tag name comes from `composer.json`'s `version` (prefixed with `v` because `
 ### 9.5 — Verify the auto-updater picks it up
 
 1. Install a previous version on a test Windows machine.
-2. Launch it; on `ApplicationBooted`, `AppListener` calls `AutoUpdater::checkForUpdates()`.
+2. Launch it; when the window is shown, `AppListener` calls `AutoUpdater::checkForUpdates()`.
 3. The `UpdaterListener` logs the lifecycle (`CheckingForUpdate`, `UpdateAvailable`, `DownloadProgress`,
    `UpdateDownloaded`, `Error`). Inspect logs at `storage/logs/laravel.log` or via the embedded
    `/log-viewer` route.
-4. If `UpdateAvailable` fires, the user is prompted (via the `CheckUpdatesApp` Vue component) to apply the update.
+4. If `UpdateAvailable` fires, a native dialog asks the user whether to update (`auto_download` is off in `config/nativephp.php`).
+   If accepted, the update is downloaded (progress in the footer, via the `CheckUpdatesApp` Vue component), then the app
+   restarts to install it. If declined, nothing is downloaded and the user is asked again at the next launch.
 
 ### 9.6 — Hotfix / rebuild a release
 
