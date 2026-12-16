@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "113d7d64060b5e62c955da5635e916ec",
+    "content-hash": "7591b48b8f49486136771d482306c2e1",
     "packages": [
         {
             "name": "akp/modular-forms",
@@ -1208,16 +1208,16 @@
         },
         {
             "name": "imettool/imet-core",
-            "version": "3.12.1",
+            "version": "3.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imettool/imet-core.git",
-                "reference": "76043205e8b344e3c5c070aaf9795b8fc5f25669"
+                "reference": "ecd1c3968681ecc91e98943aa47431cf760f3fae"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imettool/imet-core/zipball/76043205e8b344e3c5c070aaf9795b8fc5f25669",
-                "reference": "76043205e8b344e3c5c070aaf9795b8fc5f25669",
+                "url": "https://api.github.com/repos/imettool/imet-core/zipball/ecd1c3968681ecc91e98943aa47431cf760f3fae",
+                "reference": "ecd1c3968681ecc91e98943aa47431cf760f3fae",
                 "shasum": ""
             },
             "require": {
@@ -1277,10 +1277,10 @@
             ],
             "description": "Imet core package",
             "support": {
-                "source": "https://github.com/imettool/imet-core/tree/v3.12.1",
+                "source": "https://github.com/imettool/imet-core/tree/v3.13.0",
                 "issues": "https://github.com/imettool/imet-core/issues"
             },
-            "time": "2026-12-14T16:53:49+00:00"
+            "time": "2026-12-16T09:33:54+00:00"
         },
         {
             "name": "laravel/framework",

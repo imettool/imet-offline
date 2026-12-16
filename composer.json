@@ -7,7 +7,7 @@
         "php": "8.4.*",
         "ext-zip": "*",
         "akp/modular-forms": "4.5.1",
-        "imettool/imet-core": "3.12.1",
+        "imettool/imet-core": "3.13.0",
         "laravel/framework": "13.46.0",
         "laravel/ui": "^4.6.4",
         "nativephp/desktop": "2.6.0",

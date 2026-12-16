@@ -14,7 +14,7 @@ __akp/modular-forms 4.5.1__
   * Copyright: 
     * Copyright (C) 2026 European Union 
 
-__imettool/imet-core 3.12.1__
+__imettool/imet-core 3.13.0__
   * https://github.com/imettool/imet-core
   * License: EUPL-1.2
   * Copyright: 
