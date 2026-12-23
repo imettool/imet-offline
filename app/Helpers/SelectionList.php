@@ -22,7 +22,7 @@ use ImetCore\Helpers\SelectionList as ImetCoreSelectionList;
 
 class SelectionList extends ImetCoreSelectionList
 {
-    public static function getList(string $type): array
+    public static function defineList(string $type): array
     {
         $type = parent::getListType($type);
 
@@ -31,6 +31,6 @@ class SelectionList extends ImetCoreSelectionList
             return Country::selectionList();
         }
 
-        return parent::getList($type);
+        return parent::defineList($type);
     }
 }

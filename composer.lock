@@ -4,33 +4,34 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7591b48b8f49486136771d482306c2e1",
+    "content-hash": "8669dadcf4506e170e5958e2b46ef799",
     "packages": [
         {
             "name": "akp/modular-forms",
-            "version": "4.5.1",
+            "version": "4.5.4",
             "source": {
                 "type": "git",
                 "url": "https://code.europa.eu/akp/modular-forms",
-                "reference": "583b35fccb309782ae04a5bce932beb481f21502"
+                "reference": "00bc91d5c8be5d39c5021540ca658580b148c9bb"
             },
             "require": {
-                "conedevelopment/i18n": "^1.5",
+                "conedevelopment/i18n": "^1.6",
                 "ext-json": "*",
                 "ext-pdo": "*",
                 "ext-zip": "*",
-                "php": ">=8.4",
+                "php": "^8.4",
                 "wa72/htmlpagedom": "^3.1"
             },
             "require-dev": {
-                "driftingly/rector-laravel": "^2.2",
-                "fakerphp/faker": "^1.24",
-                "larastan/larastan": "^3.9",
-                "laravel/pao": "^1.0",
-                "laravel/pint": "^1.29",
-                "orchestra/testbench": "^11.0",
-                "pestphp/pest": "^4.6",
-                "rector/rector": "^2.3"
+                "driftingly/rector-laravel": "^2.7.3",
+                "fakerphp/faker": "^1.24.1",
+                "larastan/larastan": "^3.16",
+                "laravel/pao": "^1.1.6",
+                "laravel/pint": "^1.33",
+                "orchestra/testbench": "^11.4.1",
+                "pestphp/pest": "^4.6|^5.4",
+                "pestphp/pest-plugin-laravel": "^4.0|^5.0.1",
+                "rector/rector": "^2.9.4"
             },
             "suggest": {
                 "fakerphp/faker": "Required to seed forms with fake data (ModularForms\\Seeders\\FormSeeder)."
@@ -89,7 +90,7 @@
                 }
             ],
             "description": "A package to build modular data collection forms",
-            "time": "2026-11-05T18:40:35+00:00"
+            "time": "2026-12-23T10:27:37+00:00"
         },
         {
             "name": "brick/math",
@@ -1208,20 +1209,20 @@
         },
         {
             "name": "imettool/imet-core",
-            "version": "3.13.0",
+            "version": "3.13.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/imettool/imet-core.git",
-                "reference": "ecd1c3968681ecc91e98943aa47431cf760f3fae"
+                "reference": "1f45996d9693a24ee174bd92ba7d7dffc79e5514"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/imettool/imet-core/zipball/ecd1c3968681ecc91e98943aa47431cf760f3fae",
-                "reference": "ecd1c3968681ecc91e98943aa47431cf760f3fae",
+                "url": "https://api.github.com/repos/imettool/imet-core/zipball/1f45996d9693a24ee174bd92ba7d7dffc79e5514",
+                "reference": "1f45996d9693a24ee174bd92ba7d7dffc79e5514",
                 "shasum": ""
             },
             "require": {
-                "akp/modular-forms": "^4.5.1",
+                "akp/modular-forms": "^4.5.4",
                 "ext-json": "*",
                 "ext-zip": "*",
                 "php": ">=8.4"
@@ -1277,10 +1278,10 @@
             ],
             "description": "Imet core package",
             "support": {
-                "source": "https://github.com/imettool/imet-core/tree/v3.13.0",
+                "source": "https://github.com/imettool/imet-core/tree/v3.13.1",
                 "issues": "https://github.com/imettool/imet-core/issues"
             },
-            "time": "2026-12-16T09:33:54+00:00"
+            "time": "2026-12-23T10:46:53+00:00"
         },
         {
             "name": "laravel/framework",
@@ -8326,5 +8327,5 @@
         "ext-zip": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
